@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abilitas Consulting</title>
-<meta name="description" content="Abilitas Consulting. Interim leadership across Asia-Pacific with Gunther Scherz, MBA; clinical research and medical advisory for the aesthetics industry with Dr. Sylvia Ramirez, MD, MPH, MBA; project management and coaching with Heinz Scherz, Dipl.-Ing., MBA, PMP, Associate Partner, Europe.">
+<meta name="description" content="Abilitas Consulting, Singapore. Interim leadership across Asia-Pacific with Gunther Scherz, MBA, and clinical research and medical advisory for the aesthetics industry with Dr. Sylvia Ramirez, MD, MPH, MBA.">
 <meta property="og:title" content="Abilitas Consulting">
-<meta property="og:description" content="The capacity to lead, to prove and to deliver. Interim leadership, clinical research advisory, and project management and coaching from Singapore and Germany.">
+<meta property="og:description" content="The capacity to lead, and the capacity to prove. Interim leadership and clinical research advisory from Singapore.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://abilitasconsulting.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* Layout: three signatures. The firm is three principals, so the page opens on the three of them, side by side,
-   each with their own promise, proof and direct line. Same tokens as interim.html, medical.html and projects.html. */
+/* Layout: two signatures. The firm is two principals, so the page opens on the two of them, side by side,
+   each with their own promise, proof and direct line. Same tokens as interim.html and medical.html. */
 :root{
   --pad:clamp(28px,3.6vw,52px);
   --gutter:calc(var(--pad) * 2);
@@ -117,7 +117,7 @@ p{margin:0}
 .contact .wrap{padding-block:clamp(64px,8vw,96px)}
 .contact h2{font-family:var(--display);font-size:clamp(36px,4.6vw,60px);line-height:1.05;max-width:18ch}
 .contact .intro{color:var(--on-ink-muted);margin-top:18px;max-width:54ch}
-.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:28px;margin-top:44px;border-top:1px solid var(--ink-rule);padding-top:32px}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:28px;margin-top:44px;border-top:1px solid var(--ink-rule);padding-top:32px}
 .contacts .role{font-family:var(--serif);font-style:italic;color:var(--on-ink-muted);font-size:17px}
 .contacts .person{font-weight:600;margin-top:2px}
 .contacts .mail{display:inline-block;margin-top:12px;font-family:var(--display);font-size:clamp(22px,2.4vw,30px);color:var(--on-ink);text-decoration:none;border-bottom:1.5px solid rgba(243,243,239,.4);padding-bottom:3px;overflow-wrap:anywhere}
@@ -136,11 +136,11 @@ footer i{font-family:var(--serif)}
   @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 
-/* Three panels side by side from 1100px: three equal columns on the page grid, the band's edges
+/* Panels side by side from 1100px: equal columns on the page grid, the band's edges
    aligned with the content edges above and below. Rows are shared through subgrid so names,
-   promises and proof line up across the three. */
+   promises and proof line up across the panels. */
 @media (min-width:1100px){
-  .principals{width:calc(100% - 56px);max-width:calc(var(--wide) - 56px);margin-inline:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto) 1fr}
+  .principals{width:calc(100% - 56px);max-width:calc(var(--wide) - 56px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto) 1fr}
   .principal{display:grid;grid-row:1 / -1;grid-template-rows:subgrid;padding:clamp(36px,3.4vw,52px) clamp(28px,2.6vw,36px) clamp(40px,4vw,56px)}
   .principal .body,.principal .proof{display:contents}
   .principal .id{margin-bottom:24px}
@@ -217,10 +217,10 @@ body{font-size:var(--fs-body)}
 /* Opening: headline runs the full page width in two lines, the practice line sits below it in body size */
 .opening h1{font-size:clamp(32px,3.3vw,48px);text-wrap:pretty}
 .opening .sub{font-size:var(--fs-body)}
-/* Three contacts side by side: addresses sized to fit a third of the page */
+/* Contacts side by side */
 @media (min-width:901px){
   .contacts .mail{font-size:clamp(18px,1.6vw,22px)}
-  /* Practice, name and address share rows across the three columns, so the addresses sit on one line */
+  /* Practice, name and address share rows across the columns, so the addresses sit on one line */
   .contacts{grid-template-rows:repeat(3,auto);row-gap:0}
   .contacts > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
   .contacts .person{margin-top:2px}
@@ -236,18 +236,17 @@ body{font-size:var(--fs-body)}
     <nav aria-label="Primary">
       <a href="interim.html">Interim leadership</a>
       <a href="medical.html">Clinical research and advisory</a>
-      <a href="projects.html">Project management and coaching</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <section class="opening">
-    <h1>Interim leadership across Asia-Pacific, clinical research for aesthetics, and project management and coaching for global programs.</h1>
-    <p class="sub">Three independent practices from Singapore and Germany, each delivered in person by its principal. No junior teams, no hand-offs: the person you meet is the person who does the work.</p>
+    <h1>Interim leadership across Asia-Pacific, and clinical research for the aesthetics industry.</h1>
+    <p class="sub">Two independent practices from Singapore, each delivered in person by its principal. No junior teams, no hand-offs: the person you meet is the person who does the work.</p>
   </section>
 </div>
 
-<section class="principals" aria-label="The three principals">
+<section class="principals" aria-label="The two principals">
   <article class="principal lead">
     <header class="id">
       <h2>Gunther Scherz</h2>
@@ -297,44 +296,18 @@ body{font-size:var(--fs-body)}
     </div>
     </div>
   </article>
-
-  <article class="principal deliver">
-    <header class="id">
-      <h2>Heinz Scherz</h2>
-      <p class="creds">Associate Partner, Europe<br>Dipl.-Ing., MBA, PMP</p>
-    </header>
-    <div class="portrait">
-      <span class="initials" aria-hidden="true">HS</span>
-      <img src="images/heinz-scherz.jpg" alt="Heinz Scherz" width="800" height="1000" onerror="this.remove()">
-    </div>
-    <div class="body">
-    <p class="promise">Global programs planned, run and adopted.</p>
-    <p class="role">Interim project and program manager for process and quality programs in regulated industries, and a certified systemic coach.</p>
-    <span class="accent" aria-hidden="true"></span>
-    <ul class="proof" role="list">
-      <li><b>13,000 users</b><span>Global Deviation Management 2.0 on TrackWise, big-bang go-live 2023, Boehringer Ingelheim</span></li>
-      <li><b>80 sites</b><span>One global change control process for 4,600+ users, Boehringer Ingelheim</span></li>
-      <li><b>3 years</b><span>Leadership development program for the LKH Wolfsberg hospital, Austria</span></li>
-    </ul>
-    <div class="actions">
-      <a class="btn" href="mailto:heinz@abilitasconsulting.com?subject=Project%20enquiry">Email Heinz</a>
-      <a class="more" href="projects.html">Project management and coaching</a>
-    </div>
-    </div>
-  </article>
 </section>
 
 <section class="ground" aria-labelledby="ground-h">
   <div class="wrap">
     <div class="ground-head">
-    <h2 id="ground-h">Three independent practices, one way of working</h2>
-    <p class="intro">Gunther Scherz and Dr. Sylvia Ramirez co-founded <a href="https://www.cutislaserclinics.com" rel="noopener">Cutis Medical Laser Clinics</a> in Singapore in 2007 and lead it today: Dr. Sylvia Ramirez as Medical and Scientific Director, Gunther Scherz as Managing Director. Running a medical aesthetics practice together for nearly two decades is where clinical evidence and medical governance met P&amp;L, operations and growth, and they have published together since 2021.</p>
-    <p class="intro">Heinz Scherz, Gunther's brother and the firm's Associate Partner for Europe, adds the third discipline from Germany: three decades of project and program management, most recently leading global quality programs in pharmaceuticals, and long experience as a systemic coach for leaders and teams. Each practice is contracted through Abilitas Consulting and delivered by its principal in person.</p>
+    <h2 id="ground-h">Two independent practices, one working relationship since 2007</h2>
+    <p class="intro">Gunther Scherz and Dr. Sylvia Ramirez co-founded <a href="https://www.cutislaserclinics.com" rel="noopener">Cutis Medical Laser Clinics</a> in Singapore in 2007 and lead it today: Dr. Sylvia Ramirez as Medical and Scientific Director, Gunther Scherz as Managing Director. Running a medical aesthetics practice together for nearly two decades is where clinical evidence and medical governance met P&amp;L, operations and growth, and they have published together since 2021. Each practice is contracted through Abilitas Consulting and delivered by its principal in person.</p>
     </div>
     <div class="facts">
       <div class="fact"><h3>No leverage model</h3><p>No junior teams and no hand-offs. The principal you meet is the person who does the work.</p></div>
-      <div class="fact"><h3>Singapore and Germany</h3><p>Gunther and Sylvia are based in Singapore, where no work permit is required, and work on site across Asia-Pacific. Heinz is based in Germany and works on site across Europe and on global rollouts.</p></div>
-      <div class="fact"><h3>A shared research record</h3><p>Seven peer-reviewed papers and book chapters co-authored by Sylvia and Gunther since 2021, on aesthetic medicine, patient decision-making and ethics.</p></div>
+      <div class="fact"><h3>Based in Singapore</h3><p>Both principals are based in Singapore, where no work permit is required, and both work on site across Asia-Pacific.</p></div>
+      <div class="fact"><h3>A shared research record</h3><p>Seven peer-reviewed papers and book chapters co-authored since 2021, on aesthetic medicine, patient decision-making and ethics.</p></div>
     </div>
 
     <div class="built">
@@ -349,12 +322,6 @@ body{font-size:var(--fs-body)}
         <li class="s">Arbor Research</li>
         <li class="s">DaVita Asia Pacific</li>
         <li class="s">National Kidney Foundation Singapore</li>
-        <li class="h">Boehringer Ingelheim</li>
-        <li class="h">Bayer</li>
-        <li class="h">Carlsberg</li>
-        <li class="h">SAP</li>
-        <li class="h">KABEG</li>
-        <li class="h">Avnet</li>
       </ul>
     </div>
   </div>
@@ -374,11 +341,6 @@ body{font-size:var(--fs-body)}
         <p class="role">Clinical research and advisory</p>
         <p class="person">Dr. Sylvia Ramirez, MD, MPH, MBA</p>
         <a class="mail" href="mailto:dr.sylvia@abilitasconsulting.com?subject=Research%20or%20advisory%20enquiry">dr.sylvia@abilitasconsulting.com</a>
-      </div>
-      <div>
-        <p class="role">Project management and coaching</p>
-        <p class="person">Heinz Scherz, MBA, Associate Partner, Europe</p>
-        <a class="mail" href="mailto:heinz@abilitasconsulting.com?subject=Project%20enquiry">heinz@abilitasconsulting.com</a>
       </div>
     </div>
   </div>
