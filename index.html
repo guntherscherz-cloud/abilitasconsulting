@@ -148,7 +148,6 @@ footer i{font-family:var(--serif)}
   .principal .promise{margin-top:0}
   .actions{align-self:end}
 }
-}
 @media (max-width:900px){
   .opening{grid-template-columns:1fr;gap:16px}
   .principals{grid-template-columns:1fr}
@@ -225,6 +224,31 @@ body{font-size:var(--fs-body)}
   .contacts > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
   .contacts .person{margin-top:2px}
   .contacts .mail{justify-self:start;align-self:start;margin-top:14px}
+}
+
+/* ===== Interactive enhancements (progressive, motion-safe) ===== */
+.mail{will-change:transform}
+@media (hover:hover) and (pointer:fine){
+  .mail{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-bottom-color .25s}
+}
+.mailwrap{display:flex;flex-direction:column;align-items:flex-start}
+.copy{appearance:none;background:none;border:0;margin-top:12px;padding:4px 0;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-size:15px;letter-spacing:.02em;
+  color:var(--on-ink-muted);transition:color .2s}
+.copy:hover{color:var(--on-ink)}
+.copy:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:2px}
+.copy .ck{width:15px;height:15px;opacity:0;transition:opacity .2s}
+.copy.done{color:var(--glow)}
+.copy.done .ck{opacity:1}
+/* Hover a principal to trace their institutions in the provenance wall */
+.names li{transition:opacity .25s ease,color .25s ease}
+.names[data-lit] li{opacity:.3}
+.names[data-lit="lead"] li:not(.s):not(.h),
+.names[data-lit="prove"] li.s,
+.names[data-lit="deliver"] li.h{opacity:1;color:var(--brass-deep)}
+@media (prefers-reduced-motion:no-preference){
+  .top .name .mark .key{animation:keydrop 1s cubic-bezier(.3,.6,.2,1) .15s both}
+  @keyframes keydrop{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
 }
 </style>
 </head>
@@ -384,7 +408,66 @@ body{font-size:var(--fs-body)}
   </div>
 </section>
 
-<div class="wrap"><footer><span>Abilitas Consulting, Singapore, 2026</span><span><i>abilitas</i>, Latin: ability, the capacity to do a thing well</span></footer></div>
+<div class="wrap"><footer><span>Abilitas Consulting Pte. Ltd, Singapore, 2026</span><span><i>abilitas</i>, Latin: ability, the capacity to do a thing well</span></footer></div>
+
+<script>
+(function(){
+  var reduce=false, fine=false;
+  try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  try{fine=matchMedia('(hover: hover) and (pointer: fine)').matches;}catch(e){}
+
+  function fallbackCopy(text){
+    try{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
+  }
+
+  // Magnetic contact addresses + click-to-copy (mailto preserved for those with a mail client)
+  document.querySelectorAll('.contacts > div').forEach(function(col){
+    var mail=col.querySelector('.mail'); if(!mail) return;
+    var addr=(mail.getAttribute('href')||'').replace(/^mailto:/,'').split('?')[0];
+
+    var wrap=document.createElement('div'); wrap.className='mailwrap';
+    mail.parentNode.insertBefore(wrap,mail); wrap.appendChild(mail);
+
+    if(addr){
+      var btn=document.createElement('button'); btn.type='button'; btn.className='copy';
+      btn.setAttribute('aria-label','Copy '+addr+' to clipboard');
+      btn.innerHTML='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copy address</span>';
+      var label=btn.querySelector('span'), t;
+      btn.addEventListener('click',function(){
+        function done(){btn.classList.add('done');label.textContent='Copied';clearTimeout(t);
+          t=setTimeout(function(){btn.classList.remove('done');label.textContent='Copy address';},1700);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(addr).then(done,function(){fallbackCopy(addr);done();});
+        }else{fallbackCopy(addr);done();}
+      });
+      wrap.appendChild(btn);
+    }
+
+    if(fine&&!reduce){
+      col.addEventListener('pointermove',function(e){
+        var r=col.getBoundingClientRect();
+        var dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2), cap=12;
+        var tx=Math.max(-cap,Math.min(cap,dx*0.14)), ty=Math.max(-cap,Math.min(cap,dy*0.22));
+        mail.style.transform='translate('+tx+'px,'+ty+'px) scale(1.02)';
+      });
+      col.addEventListener('pointerleave',function(){mail.style.transform='';});
+    }
+  });
+
+  // Hover/focus a principal -> light their institutions in the provenance wall
+  var names=document.querySelector('.names');
+  if(names){
+    [['.principal.lead','lead'],['.principal.prove','prove'],['.principal.deliver','deliver']].forEach(function(p){
+      var el=document.querySelector(p[0]); if(!el) return;
+      var on=function(){names.setAttribute('data-lit',p[1]);}, off=function(){names.removeAttribute('data-lit');};
+      el.addEventListener('mouseenter',on); el.addEventListener('mouseleave',off);
+      el.addEventListener('focusin',on); el.addEventListener('focusout',off);
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
